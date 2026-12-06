@@ -1,10 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import PropertyImageCarousel from "./PropertyImageCarousel";
+import PropTypes from "prop-types";
 
 function PropertyCard({ property, isFavorite, toggleFavorite }) {
 
-    console.log("PropertyCard isFavorite:", isFavorite);
-    
     const navigate = useNavigate();
 
     return (
@@ -28,5 +27,11 @@ function PropertyCard({ property, isFavorite, toggleFavorite }) {
         </div>
     );
 }
+
+PropertyCard.propTypes = {
+    property: PropTypes.object.isRequired,
+    isFavorite: PropTypes.func.isRequired,
+    toggleFavorite: PropTypes.func.isRequired
+};
 
 export default PropertyCard;

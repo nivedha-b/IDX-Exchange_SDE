@@ -1,7 +1,5 @@
 function PropertyMap({ latitude, longitude }) {
-    console.log("Map latitude:", latitude);
-    console.log("Map longitude:", longitude);
-
+   
     if(latitude == null || longitude == null) {
         return null;
     }
