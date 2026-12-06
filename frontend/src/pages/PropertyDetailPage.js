@@ -3,42 +3,7 @@ import { fetchPropertyDetail, fetchOpenHouses } from "../api/client";
 import { useState, useEffect } from "react";
 import PropertyImageGallery from "../components/PropertyImageGallery";
 import PropertyMap from "../components/PropertyMap";
-
-function formatDate(date) {
-    if(!date) {
-        return "Date unavailable"
-    }
-    return new Date(date).toLocaleDateString();
-}
-
-function formatTime(time) {
-    if(!time) {
-        return "Time unavailable"
-    }
-    
-    const [hours, minutes] = time.split(":");
-
-    const date = new Date();
-    date.setHours(hours, minutes);
-
-    return date.toLocaleTimeString([], {
-        hour: "numeric",
-        minute: "2-digit"
-    });
-}
-
-function getOpenHouseRemarks(allData) {
-    if(!allData) {
-        return null;
-    }
-
-    try {
-        const parsedData = JSON.parse(allData);
-        return parsedData.OpenHouseRemarks || null;
-    } catch(error) {
-        return null;
-    }
-}
+import { formatDate, formatTime, getOpenHouseRemarks } from "../utils/propertyUtils";
 
 function PropertyDetailPage() {
     const { id } = useParams();
