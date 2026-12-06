@@ -1,0 +1,55 @@
+Query:
+EXPLAIN
+SELECT *
+FROM rets_property
+WHERE L_City = 'San Jose'
+  AND L_SystemPrice BETWEEN 500000 AND 1500000
+  AND L_Keyword2 >= 3
+  AND LM_Dec_3 >= 2
+LIMIT 20;
+
+Result:
++----+-------------+---------------+------------+------+--------------------------------------------------------------------+------------+---------+-------+------+----------+-------------+
+| id | select_type | table         | partitions | type | possible_keys                                                      | key        | key_len | ref   | rows | filtered | Extra       |
++----+-------------+---------------+------------+------+--------------------------------------------------------------------+------------+---------+-------+------+----------+-------------+
+|  1 | SIMPLE      | rets_property | NULL       | ref  | idx_L_City,idx_property_price,idx_property_beds,idx_property_baths | idx_L_City | 203     | const | 1047 |    12.50 | Using where |
++----+-------------+---------------+------------+------+--------------------------------------------------------------------+------------+---------+-------+------+----------+-------------+
+
+- id = 1 : one SELECT operation was run
+- select_type = SIMPLE : this query runs a simple select, without subqueries or unions
+- table = rets_property : the query is accessing data from the rets_property table
+- partitions = NULL : the table is not partitioned
+- type = ref : MySQL is using a non-unique index to find matching rows. it doesn’t scan the full table
+- possible_keys = idx_L_City,idx_property_price,idx_property_beds,idx_property_baths : MySQL determined these indexes as potentially helpful for the query
+- key = idx_L_City : this is the index that MySQL actually chose to process the query
+- key_len = 203 : this is the number of bytes of the selected index that is being used
+- ref = const : the city index is being compared against a constant, which is likely "San Jose"
+- rows = 1047 : this is the number of rows that MySQL estimates it will examine
+- filtered = 12.50 : around 12.5% of the estimated examined rows will pass the remaining filters
+- Extra = Using where : MySQL still has to apply additional WHERE filtering from the query
+
+MySQL recognizes all four of your existing individual indexes, but it only actually chooses idx_L_City. It estimates that it will examine 1,047 rows, 
+with only 12.5% remaining after the other conditions are applied. That gives us a reason to test whether a composite index can improve the query.
+
+Composite Index:
+CREATE INDEX idx_city_price_beds_baths
+ON rets_property (
+    L_City,
+    L_SystemPrice,
+    L_Keyword2,
+    LM_Dec_3
+);
+
+Query after the Composite Index:
++----+-------------+---------------+------------+-------+----------------------------------------------------------------------------------------------+---------------------------+---------+------+------+----------+-----------------------+
+| id | select_type | table         | partitions | type  | possible_keys                                                                                | key                       | key_len | ref  | rows | filtered | Extra                 |
++----+-------------+---------------+------------+-------+----------------------------------------------------------------------------------------------+---------------------------+---------+------+------+----------+-----------------------+
+|  1 | SIMPLE      | rets_property | NULL       | range | idx_L_City,idx_property_price,idx_property_beds,idx_property_baths,idx_city_price_beds_baths | idx_city_price_beds_baths | 217     | NULL |  623 |    25.00 | Using index condition |
++----+-------------+---------------+------------+-------+----------------------------------------------------------------------------------------------+---------------------------+---------+------+------+----------+-----------------------+
+
+- key = idx_city_price_beds_baths : the key being used is now the composite key
+- rows = 623 : The query now scans less rows, where before it was 1047, reduced by about 40%
+- filtered = 25 : now 25% of rows pass the filtering, vs 12.5% before, meaning more rows pass additional filtering and inital filtering is more effective
+
+
+

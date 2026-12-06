@@ -4,7 +4,9 @@ import PropertyCard from "../components/PropertyCard";
 import PropertyFilters from "../components/PropertyFilters";
 import Pagination from "../components/Pagination";
 
-function ListingsPage() {
+function ListingsPage({ isFavorite, toggleFavorite} ) {
+    console.log("ListingsPage isFavorite:", isFavorite);
+
     const [properties, setProperties] = useState([]);
     const [total, setTotal] = useState(0);
     const [loading, setLoading] = useState(true);
@@ -19,8 +21,27 @@ function ListingsPage() {
     const endItem = Math.min(currentPage * itemsPerPage, total);
 
     useEffect(() => {
-        loadProperties({}, 1);
-    }, []);
+        async function loadInitialProperties() {
+            try {
+                setLoading(true);
+                setError(null);
+
+                const data = await fetchProperties({
+                    limit: itemsPerPage,
+                    offset: 0
+                });
+
+                setProperties(data.results);
+                setTotal(data.total);
+            } catch (error) {
+                setError(error.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadInitialProperties();
+    }, [itemsPerPage]);
 
 
     async function loadProperties(filters = {}, page = 1) {
@@ -92,8 +113,10 @@ function ListingsPage() {
                             <div className="property-grid">
                                 {properties.map((property) => (
                                     <PropertyCard
-                                        key={property.id}
+                                        key={property.L_ListingID}
                                         property={property}
+                                        isFavorite={isFavorite}
+                                        toggleFavorite={toggleFavorite}
                                     />
                                 ))}
                             </div>
