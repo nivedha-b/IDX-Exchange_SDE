@@ -5,8 +5,7 @@ import PropertyFilters from "../components/PropertyFilters";
 import Pagination from "../components/Pagination";
 
 function ListingsPage({ isFavorite, toggleFavorite} ) {
-    console.log("ListingsPage isFavorite:", isFavorite);
-
+    
     const [properties, setProperties] = useState([]);
     const [total, setTotal] = useState(0);
     const [loading, setLoading] = useState(true);

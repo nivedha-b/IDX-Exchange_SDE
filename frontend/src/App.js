@@ -1,4 +1,3 @@
-import logo from './logo.svg';
 import './App.css';
 import ListingsPage from "./pages/ListingsPage";
 import PropertyDetailPage from './pages/PropertyDetailPage';
@@ -13,8 +12,6 @@ function App() {
     isFavorite,
     toggleFavorite,
   } = useFavorites();
-
-  console.log("App isFavorite:", isFavorite);
 
   return (
     <BrowserRouter>

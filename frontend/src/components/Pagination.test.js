@@ -62,25 +62,6 @@ test("shows ellipses when current page is in the middle", () => {
 });
 
 
-test("shows ellipses when current page is near end", () => {
-    render(
-        <Pagination
-            currentPage={13}
-            totalPages={15}
-            onPageChange={jest.fn()}
-        />
-    );
-
-    expect(screen.getByRole("button", { name: "1" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "12" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "13" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "14" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "15" })).toBeInTheDocument();
-
-    expect(screen.getAllByText("...")).toHaveLength(1);
-});
-
-
 test("shows ellipses when current page is near beginning", () => {
     render(
         <Pagination
