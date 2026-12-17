@@ -51,32 +51,32 @@ and displayed with:
 
 ### Frontend
 
-- React
-- React Router
-- JavaScript
+- React - 19.3.1
+- React Router - 6.30.6
+- React Testing Library - 16.3.3
+- Jest DOM - 6.9.1
+- PropTypes - 15.8.1
+- React Scripts - 5.0.1
+- JavaScript 
 - HTML/CSS
-- Jest
-- React Testing Library
-- PropTypes
 - Google Maps Embed API
 
 ### Backend
 
-- Node.js
-- Express
-- MySQL
-- `mysql2/promise`
-- Jest
-- Supertest
+- Node.js - 25.9.0
+- Express - 5.2.1
+- MySQL - 8.4.11
+- `mysql2/promise` - 3.24.5
+- Jest - 30.5.2
+- Supertest - 7.3.2
+- dotenv - 18.0.5
 
 ### Development Tools
 
-- Docker
+- npm - 11.19.1
+- Docker - 29.8.1
 - Git
 - ESLint
-- npm
-
-> **TODO:** Add exact package versions from `frontend/package.json` and `backend/package.json`.
 
 ## Project Structure
 
@@ -138,7 +138,7 @@ You will also need access to the project's MySQL real estate dataset.
 
 ```bash
 git clone https://github.com/nivedha-b/IDX-Exchange_SDE.git
-cd https://github.com/nivedha-b/IDX-Exchange_SDE.git
+cd IDX-Exchange_SDE
 ```
 
 ### 2. Install Backend Dependencies
@@ -172,33 +172,101 @@ Do not commit `.env` files to Git.
 
 ### 4. Set Up MySQL
 
-The local development database is named:
+The project uses MySQL 8 running in Docker. The SQL files required by the application are included in the `database/` directory.
 
-```text
-rets
-```
+Make sure Docker Desktop is running before continuing.
 
-MySQL runs on port:
+#### Create the MySQL Container
 
-```text
-3306
-```
-
-The development environment can use a MySQL 8 Docker container.
-
-Example:
+From the project root, create the development MySQL container:
 
 ```bash
-docker start idx-mysql-local
+docker run --name idx-mysql-local \
+  -e MYSQL_ROOT_PASSWORD=<your-password> \
+  -e MYSQL_DATABASE=rets \
+  -p 3306:3306 \
+  -d mysql:8
 ```
 
-Verify that it is running:
+Replace `<your-password>` with the MySQL root password you want to use locally. Use the same password for `DB_PASSWORD` in `backend/.env`.
+
+This command:
+
+- Creates a container named `idx-mysql-local`
+- Creates the `rets` database
+- Exposes MySQL on local port `3306`
+- Runs MySQL 8
+
+Verify that the container is running:
 
 ```bash
 docker ps
 ```
 
-> **TODO:** Add instructions for creating/importing the database from a fresh machine. A new developer will need the database schema and dataset before this section is complete.
+If the container already exists but is stopped, start it with:
+
+```bash
+docker start idx-mysql-local
+```
+
+#### Import the Database Files
+
+The application uses the following SQL files:
+
+```text
+database/
+├── rets_property.sql
+└── rets_openhouse.sql
+```
+
+From the project root, import the property data:
+
+```bash
+docker exec -i idx-mysql-local mysql -u root -p<your-password> rets < database/rets_property.sql
+```
+
+Then import the open house data:
+
+```bash
+docker exec -i idx-mysql-local mysql -u root -p<your-password> rets < database/rets_openhouse.sql
+```
+
+There must be no space between `-p` and the password in the import commands above.
+
+#### Verify the Database
+
+Open MySQL inside the container:
+
+```bash
+docker exec -it idx-mysql-local mysql -u root -p
+```
+
+Enter the password you chose when prompted.
+
+Select the database:
+
+```sql
+USE rets;
+```
+
+Then verify that the required tables were imported:
+
+```sql
+SHOW TABLES;
+```
+
+The database should include:
+
+```text
+rets_property
+rets_openhouse
+```
+
+Exit MySQL when finished:
+
+```sql
+exit;
+```
 
 ### 5. Start the Backend
 
@@ -333,7 +401,23 @@ Example request:
 GET /api/health
 ```
 
-> **TODO:** Add the exact response currently returned by `server.js`.
+Successful response (`200 OK`):
+
+```json
+{
+  "status": "ok",
+  "database": "connected"
+}
+```
+
+If the database connection fails, the endpoint returns `500 Internal Server Error`:
+
+```json
+{
+  "status": "error",
+  "database": "disconnected"
+}
+```
 
 ---
 
