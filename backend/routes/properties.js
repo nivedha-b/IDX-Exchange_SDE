@@ -147,13 +147,6 @@ router.get("/", async (req, res) => {
     }
 });
 
-// Test Case:
-// SELECT COUNT(*) 
-// FROM rets_property 
-// WHERE L_SystemPrice >= 300000 AND L_Keyword2 = 3;
-// returns total = 17993
-
-
 // GET /api/properties/:id/openhouses
 router.get("/:id/openhouses", async (req, res) => {
     try {
