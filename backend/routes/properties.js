@@ -74,6 +74,8 @@ router.get("/", async (req, res) => {
 
 
         // filtering
+        // build SQL conditions separately from their values so optional filters can
+        // be combined dynamically while keeping user input parameterized and safe
         const conditions = [];
         const values = [];
 
@@ -109,6 +111,8 @@ router.get("/", async (req, res) => {
 
 
         // dynamic where clause
+        // only add a WHERE clause when filters exist, joining each optional condition
+        // with AND so the same query can support any combination of filters.
         let whereClause = "";
         if(conditions.length > 0) {
             whereClause = " WHERE " + conditions.join(" AND ");

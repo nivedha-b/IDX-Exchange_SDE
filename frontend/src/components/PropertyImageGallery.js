@@ -11,6 +11,8 @@ function PropertyImageGallery({ photos }) {
         }
     }, [lightboxOpen]);
 
+    // L_Photos is stored as a JSON-formatted string and may contain invalid data,
+    // so parse it safely and fall back to an empty array instead of crashing the UI.
     let parsedPhotos = [];
     
     try {

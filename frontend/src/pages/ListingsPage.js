@@ -15,6 +15,8 @@ function ListingsPage({ isFavorite, toggleFavorite} ) {
     const [itemsPerPage] = useState(20);
     const [activeFilters, setActiveFilters] = useState({}); // store active filters from PropertyFilters
 
+    // calculate the page count and visible result range for text such as
+    // "Showing 21-40 of 150 properties" without exceeding the total result count
     const totalPages = Math.ceil(total / itemsPerPage);
     const startItem = total === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1;
     const endItem = Math.min(currentPage * itemsPerPage, total);
@@ -48,6 +50,7 @@ function ListingsPage({ isFavorite, toggleFavorite} ) {
             setLoading(true);
             setError(null);
 
+            // convert the UI's 1-based page number into the row offset expected by the API
             const offset = (page - 1) * itemsPerPage;
 
             const data = await fetchProperties({
