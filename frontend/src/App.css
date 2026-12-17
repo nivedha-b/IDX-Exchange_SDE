@@ -50,6 +50,7 @@
   padding: 16px;
   transition: transform 0.2s, box-shadow 0.2s;
   cursor: pointer;
+  position: relative;
 }
 
 .property-card:hover {
@@ -119,4 +120,55 @@
 .lightbox-previous, .lightbox-next {
   font-size: 30px;
   cursor: pointer;
+}
+
+.favorite-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: white;
+    color: #333;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 26px;
+    line-height: 1;
+
+    cursor: pointer;
+    z-index: 2;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+
+    transition: transform 0.2s ease;
+}
+
+.favorite-button:hover {
+    transform: scale(1.08);
+}
+
+.heart-icon {
+    width: 24px;
+    height: 24px;
+
+    fill: none;
+    stroke: #333;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.favorite-button.favorited .heart-icon {
+    fill: #d32f2f;
+    stroke: #d32f2f;
 }
