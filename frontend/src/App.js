@@ -20,7 +20,7 @@ function App() {
           <Link to="/">Properties</Link>
           {" | "}
           <Link to="/favorites">
-            Favorites
+            Favorites ({favorites.length})
           </Link>
         </nav>
 
