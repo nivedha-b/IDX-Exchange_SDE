@@ -95,7 +95,9 @@ test("favorites property without navigating when heart is clicked", () => {
     );
 
     fireEvent.click(
-        screen.getByRole("button", { name: "♡" })
+        screen.getByRole("button", {
+            name: "Add to favorites"
+        })
     );
 
     expect(mockToggleFavorite).toHaveBeenCalledWith(

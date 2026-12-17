@@ -10,13 +10,28 @@ function PropertyCard({ property, isFavorite, toggleFavorite }) {
         <div className="property-card" onClick={() => navigate(`/property/${property.L_ListingID}`)}>
             <PropertyImageCarousel photos={property.L_Photos} />
             <button
-                className="favorite-button"
+                className={`favorite-button ${
+                    isFavorite(property.L_ListingID) ? "favorited" : ""
+                }`}
                 onClick={(event) => {
                     event.stopPropagation();
                     toggleFavorite(property);
                 }}
+                aria-label={
+                    isFavorite(property.L_ListingID)
+                        ? "Remove from favorites"
+                        : "Add to favorites"
+                }
             >
-                {isFavorite(property.L_ListingID) ? "♥" : "♡"}
+                <svg
+                    className="heart-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"
+                    />
+                </svg>
             </button>
             <h2>${property.L_SystemPrice?.toLocaleString()}</h2>
             <p>{property.L_Address}</p>
