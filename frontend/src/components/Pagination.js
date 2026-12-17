@@ -1,8 +1,9 @@
 function Pagination({ currentPage, totalPages, onPageChange }) {
     const pages = [];
 
-    // small numbers of pages: show all pages
-    if(totalPages <= 7) {
+    if(totalPages <= 1) { // hide pagination when there is one page
+        return null;
+    } else if(totalPages <= 7) { // small numbers of pages: show all pages
         for (let i = 1; i <= totalPages; i++) {
             pages.push(i);
         }

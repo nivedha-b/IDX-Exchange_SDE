@@ -128,3 +128,21 @@ test("does not duplicate the last page near the end", () => {
 
     expect(screen.getAllByRole("button", { name: "24" })).toHaveLength(1);
 });
+
+test("hides pagination when there is only one page", () => {
+    render(
+        <Pagination
+            currentPage={1}
+            totalPages={1}
+            onPageChange={jest.fn()}
+        />
+    );
+
+    expect(
+        screen.queryByRole("button", { name: "Previous" })
+    ).not.toBeInTheDocument();
+
+    expect(
+        screen.queryByRole("button", { name: "Next" })
+    ).not.toBeInTheDocument();
+});
