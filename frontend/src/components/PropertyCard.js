@@ -7,7 +7,12 @@ function PropertyCard({ property, isFavorite, toggleFavorite }) {
     const navigate = useNavigate();
 
     return (
-        <div className="property-card" onClick={() => navigate(`/property/${property.L_ListingID}`)}>
+        <article className="property-card" onClick={() => navigate(`/property/${property.L_ListingID}`)} tabIndex="0" role="button" onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                navigate(`/property/${property.L_ListingID}`);
+            }
+        }}>
             <PropertyImageCarousel photos={property.L_Photos} />
             <button
                 className={`favorite-button ${
@@ -33,13 +38,13 @@ function PropertyCard({ property, isFavorite, toggleFavorite }) {
                     />
                 </svg>
             </button>
-            <h2>${property.L_SystemPrice?.toLocaleString()}</h2>
-            <p>{property.L_Address}</p>
-            <p>{property.L_City}, {property.L_State}</p>
-            <p>{property.L_Keyword2} beds •{" "}
-                {property.LM_Dec_3} baths •{" "}
-                {property.LM_Int2_3 ?? "N/A"} sqft</p>
-        </div>
+            <div className="property-card-body">
+                <h2>${property.L_SystemPrice?.toLocaleString()}</h2>
+                <p className="property-address">{property.L_Address}</p>
+                <p className="property-location">{property.L_City}, {property.L_State}</p>
+                <p className="property-stats"><span>{property.L_Keyword2} beds</span><span>{property.LM_Dec_3} baths</span><span>{property.LM_Int2_3 ?? "N/A"} sqft</span></p>
+            </div>
+        </article>
     );
 }
 

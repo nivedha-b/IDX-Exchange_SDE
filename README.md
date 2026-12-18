@@ -29,23 +29,7 @@ The frontend is built with React, while the backend uses Node.js and Express to 
 
 ## Screenshot
 
-Add a screenshot of the running application here.
-
-```text
-TODO: Add project screenshot
-```
-
-For example, a screenshot can be stored in:
-
-```text
-docs/images/property-listings.png
-```
-
-and displayed with:
-
-```markdown
 ![IDX Exchange property listings](docs/images/property-listings.png)
-```
 
 ## Tech Stack
 

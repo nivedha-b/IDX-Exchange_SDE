@@ -16,13 +16,16 @@ function App() {
   return (
     <BrowserRouter>
       <ErrorBoundary>
-        <nav>
-          <Link to="/">Properties</Link>
-          {" | "}
-          <Link to="/favorites">
-            Favorites ({favorites.length})
-          </Link>
-        </nav>
+        <header className="site-header">
+          <div className="site-header-inner">
+            <nav className="site-nav" aria-label="Main navigation">
+              <Link className="site-nav-link" to="/">Properties</Link>
+              <Link className="site-nav-link" to="/favorites">
+                Favorites ({favorites.length})
+              </Link>
+            </nav>
+          </div>
+        </header>
 
         <Routes>
           <Route path="/" element={<ListingsPage isFavorite={isFavorite} toggleFavorite={toggleFavorite}/>} />

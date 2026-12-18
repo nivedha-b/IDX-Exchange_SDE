@@ -34,7 +34,7 @@ function PropertyImageCarousel({ photos }) {
     if(parsedPhotos.length === 0) {
         return (
             <div className="property-image-carousel">
-                <div>No image available</div>
+                <div className="image-placeholder">No image available</div>
             </div>
         );
     }
@@ -45,17 +45,17 @@ function PropertyImageCarousel({ photos }) {
 
             {parsedPhotos.length > 1 && (
                 <>
-                    <button onClick={handlePrevious}>
-                        &lt;
+                    <button className="carousel-button carousel-previous" aria-label="Previous property photo" onClick={handlePrevious}>
+                        ‹
                     </button>
 
-                    <button onClick={handleNext}>
-                        &gt;
+                    <button className="carousel-button carousel-next" aria-label="Next property photo" onClick={handleNext}>
+                        ›
                     </button>
                 </>
             )}
 
-            <span>
+            <span className="photo-counter">
                 {currentIndex + 1} / {parsedPhotos.length}
             </span>
         </div>

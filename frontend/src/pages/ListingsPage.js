@@ -90,7 +90,7 @@ function ListingsPage({ isFavorite, toggleFavorite} ) {
     }
 
     return (
-        <div>
+        <main className="page-shell listings-page">
             <h1>Properties</h1>
 
             <PropertyFilters
@@ -104,12 +104,15 @@ function ListingsPage({ isFavorite, toggleFavorite} ) {
                 <p>Error: {error}</p>
             ) : (
                 <>
-                    <p>
+                    <p className="results-summary">
                         Showing {startItem}-{endItem} of {total} properties
                     </p>
 
                     {properties.length === 0 ? (
-                        <p>No properties found matching your filters.</p>
+                        <div className="empty-state">
+                            <h2>No properties found</h2>
+                            <p>Try adjusting your search filters.</p>
+                        </div>
                     ) : (
                         <>
                             <div className="property-grid">
@@ -134,7 +137,7 @@ function ListingsPage({ isFavorite, toggleFavorite} ) {
                     )}
                 </>
             )}
-        </div>
+        </main>
     );
 }
 

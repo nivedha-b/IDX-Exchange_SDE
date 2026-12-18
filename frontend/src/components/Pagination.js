@@ -31,9 +31,9 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
     }
 
     return (
-        <div className="pagination">
+        <nav className="pagination" aria-label="Property results pages">
             
-            <button
+            <button className="pagination-arrow"
                 disabled={currentPage === 1}
                 onClick={() => onPageChange(currentPage - 1)}
             >
@@ -42,11 +42,13 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
 
             {pages.map((page, index) => (
                 page === "..." ? (
-                    <span key={`ellipsis-${index}`}>
+                    <span className="pagination-ellipsis" key={`ellipsis-${index}`}>
                         ...
                     </span>
                 ) : (
                     <button
+                        className={page === currentPage ? "active" : ""}
+                        aria-current={page === currentPage ? "page" : undefined}
                         key={page}
                         onClick={() => onPageChange(page)}
                     >
@@ -55,14 +57,14 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
                 )
             ))}
 
-            <button
+            <button className="pagination-arrow"
                 disabled={currentPage === totalPages}
                 onClick={() => onPageChange(currentPage + 1)}
             >
                 Next
             </button>
 
-        </div>
+        </nav>
     );
 }
 
