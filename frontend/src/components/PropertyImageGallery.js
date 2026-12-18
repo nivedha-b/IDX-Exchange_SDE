@@ -28,7 +28,7 @@ function PropertyImageGallery({ photos }) {
     if(parsedPhotos.length === 0) {
         return (
             <div className="property-image-gallery">
-                <div>No images available</div>
+                <div className="gallery-placeholder">No images available</div>
             </div>
         );
     }
@@ -53,22 +53,24 @@ function PropertyImageGallery({ photos }) {
 
     return (
         <div className="property-image-gallery">
-            <img 
+            <img
                 className="gallery-main-image"
                 src={parsedPhotos[currentIndex]}
                 alt={`Property ${currentIndex + 1}`}
                 onClick={() => setLightboxOpen(true)}
             />
 
-            <div className="thumbnail-strip">
+            <div className="thumbnail-strip" aria-label="Property photos">
                 {parsedPhotos.map((photo, index) => (
-                    <img
+                    <button
                         key={index}
-                        src={photo}
-                        alt={`Property thumbnail ${index + 1}`}
+                        type="button"
+                        aria-label={`View property photo ${index + 1}`}
                         onClick={() => setCurrentIndex(index)}
                         className={index === currentIndex ? "selected-thumbnail" : ""}
-                    />
+                    >
+                        <img src={photo} alt={`Property thumbnail ${index + 1}`} />
+                    </button>
                 ))}
             </div>
 
@@ -86,7 +88,7 @@ function PropertyImageGallery({ photos }) {
                                 className="lightbox-previous"
                                 onClick={handlePrevious}
                             >
-                                &lt;
+                                ‹
                             </button>
                         )}
 
@@ -97,7 +99,7 @@ function PropertyImageGallery({ photos }) {
                                 className="lightbox-next"
                                 onClick={handleNext}
                             >
-                                &gt;
+                                ›
                             </button>
                         )}
                     </div>

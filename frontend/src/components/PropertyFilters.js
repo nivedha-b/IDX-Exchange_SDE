@@ -44,7 +44,9 @@ function PropertyFilters({ onSearch, onClear}) {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="property-filters" onSubmit={handleSubmit}>
+            <h2>Search</h2>
+            <div className="filter-fields">
             <label>
                 City
                 <input
@@ -117,13 +119,16 @@ function PropertyFilters({ onSearch, onClear}) {
                 </select>
             </label>
 
-            <button type="submit">
+            </div>
+            <div className="filter-actions">
+            <button className="button button-primary" type="submit">
                 Search
             </button>
 
-            <button type="button" onClick={handleClear}>
+            <button className="button button-secondary" type="button" onClick={handleClear}>
                 Clear Filters
             </button>
+            </div>
         </form>
     )
 }

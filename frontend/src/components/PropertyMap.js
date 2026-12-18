@@ -10,6 +10,7 @@ function PropertyMap({ latitude, longitude }) {
 
     return (
         <div className="property-map">
+            <div className="map-frame">
             <iframe
                 title="Property location"
                 src={mapUrl}
@@ -19,7 +20,9 @@ function PropertyMap({ latitude, longitude }) {
                 loading="lazy"
                 allowFullScreen
             />
+            </div>
             <a
+                className="directions-link"
                 href={directionsUrl}
                 target="_blank"
                 rel="noreferrer"

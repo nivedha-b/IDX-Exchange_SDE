@@ -2,11 +2,14 @@ import PropertyCard from "../components/PropertyCard";
 
 function FavoritesPage({ favorites, isFavorite, toggleFavorite }) {
     return (
-        <div>
+        <main className="page-shell favorites-page">
             <h1>Favorites ({favorites.length})</h1>
 
             {favorites.length === 0 ? (
-                <p>No favorite properties yet.</p>
+                <div className="empty-state">
+                    <h2>No favorite properties yet</h2>
+                    <p>Save a property from the listings page and it will appear here.</p>
+                </div>
             ) : (
                 <div className="property-grid">
                     {favorites.map((property) => (
@@ -19,7 +22,7 @@ function FavoritesPage({ favorites, isFavorite, toggleFavorite }) {
                     ))}
                 </div>
             )}
-        </div>
+        </main>
     );
 }
 
